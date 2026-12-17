@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Nova – Pilates with Andrea · Library of movement</title>
+
+  <!-- The playground swaps this link for the fonts the visitor picks. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="pg-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Jost:wght@100..900&display=swap">
+
+  <link rel="stylesheet" href="css/site.css">
+  <!-- Values chosen in the playground are written here, after site.css, so they win. -->
+  <style id="pg-overrides"></style>
+</head>
+<body>
+
+  <!-- Day-to-night sky (driven by js/site/sky.js) -->
+  <div class="sn-sky" aria-hidden="true">
+    <div class="sn-sky__layer sn-sky__night"></div>
+    <div class="sn-sky__layer sn-sky__day"></div>
+    <div class="sn-sky__stars" data-sn-stars></div>
+    <div class="sn-sky__moon">
+      <svg viewBox="0 0 200 200" focusable="false"><path class="sn-moon-shape" d="M118 40a62 62 0 1 0 36 112A50 50 0 0 1 118 40z"/></svg>
+    </div>
+  </div>
+
+  <div class="sn-sun" aria-hidden="true" data-sn-sun>
+    <svg viewBox="0 0 200 200" focusable="false">
+      <defs>
+        <radialGradient id="sn-sun-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="45%" class="sn-sun-glow" stop-opacity="0.35"/>
+          <stop offset="100%" class="sn-sun-glow" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="100" fill="url(#sn-sun-glow)"/>
+      <circle class="sn-sun-core" cx="100" cy="100" r="46"/>
+    </svg>
+  </div>
+
+  <a class="sn-skip-link" href="#content">Skip to content</a>
+
+  <!-- ===== Header ===== -->
+  <header class="sn-header">
+    <div class="sn-header__inner">
+      <div class="sn-brand">
+        <a class="sn-site-logo" href="#" aria-label="Studio Nova home">
+          <img src="assets/images/logo-mark-300.png" width="46" height="36" alt="Studio Nova logo" decoding="async">
+        </a>
+        <p class="sn-site-title"><a href="#">Studio Nova</a></p>
+      </div>
+
+      <nav class="sn-nav" aria-label="Main">
+        <button class="sn-nav__open" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sn-menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h16v1.5H4zM4 15h16v1.5H4z"/></svg>
+        </button>
+        <div class="sn-nav__panel" id="sn-menu">
+          <button class="sn-nav__close" type="button" aria-label="Close menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m13.06 12 6.47-6.47-1.06-1.06L12 10.94 5.53 4.47 4.47 5.53 10.94 12l-6.47 6.47 1.06 1.06L12 13.06l6.47 6.47 1.06-1.06L13.06 12Z"/></svg>
+          </button>
+          <ul class="sn-nav__list">
+            <li><a href="#">Sample Page</a></li>
+            <li><a href="#" aria-current="page">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+
+    <!-- ===== Hero photograph ===== -->
+    <section class="sn-cover sn-hero-photo">
+      <span class="sn-cover__shade" aria-hidden="true"></span>
+      <img class="sn-cover__image" src="assets/images/hero-barrel.jpg" alt="Andrea stretching over the barrel in the studio" style="object-position: 50% 45%">
+      <div class="sn-cover__inner">
+        <h4>Studio Nova · Pilates with Andrea</h4>
+        <h1 class="sn-hero-title">Find your best self</h1>
+      </div>
+    </section>
+
+    <!-- ===== Invest in yourself ===== -->
+    <section class="sn-section sn-day">
+      <div class="sn-split">
+        <div class="sn-split__col" style="flex-basis: 46%">
+          <div class="sn-cover sn-cover--card" style="min-height: 640px">
+            <span class="sn-cover__shade" aria-hidden="true"></span>
+            <img class="sn-cover__image" src="assets/images/studio.jpg" alt="The Studio Nova studio with a barrel and tower" loading="lazy" style="object-position: 40% 55%">
+            <div class="sn-cover__inner">
+              <blockquote class="sn-quote"><p>“Every day begins with a single, intentional breath.”</p></blockquote>
+            </div>
+          </div>
+        </div>
+
+        <div class="sn-split__col" style="flex-basis: 54%">
+          <h4>Welcome to Studio Nova</h4>
+          <h2>Invest in yourself</h2>
+          <p class="sn-text-medium">At Studio Nova, we want you to find your best self. Book just one session and see if we are a good fit, book 5 for a starter package to feel the difference it can make, or book 10 to promise yourself a stronger tomorrow.</p>
+          <p>Invest in yourself and live in the joy of self care.</p>
+          <div class="sn-buttons">
+            <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">Meet Andrea</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Pillars ===== -->
+    <section class="sn-section sn-day">
+      <h4>The Studio Nova way</h4>
+      <h2>Private. Tailored. Yours.</h2>
+
+      <div class="sn-pillars">
+        <div class="sn-pillar">
+          <h3>100% focus</h3>
+          <p>Each private Pilates session includes 100% focus on your needs and your goals.</p>
+        </div>
+        <div class="sn-pillar">
+          <h3>Tailored to you</h3>
+          <p>We tailor the exercises to suit your capabilities and desires to progress you toward those goals.</p>
+        </div>
+        <div class="sn-pillar">
+          <h3>The best equipment</h3>
+          <p>Using the best equipment built by Balanced Body, you will experience private training at its peak.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Wide photograph ===== -->
+    <section class="sn-section sn-day sn-section--flush">
+      <div class="sn-cover sn-cover--wide">
+        <span class="sn-cover__shade" aria-hidden="true"></span>
+        <img class="sn-cover__image" src="assets/images/studio-active.jpg" alt="Andrea reaching forward on the barrel" loading="lazy" style="object-position: 38% 50%">
+        <div class="sn-cover__inner">
+          <blockquote class="sn-quote"><p>“Move with intention. Rest with gratitude.”</p></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Dusk: the sky turns from day to night here ===== -->
+    <section class="sn-dusk">
+      <div class="sn-dusk__inner">
+        <h4>From first light to first star</h4>
+        <h2>Where day meets night</h2>
+        <p class="sn-text-medium">A library of movement for every hour.</p>
+      </div>
+    </section>
+
+    <!-- ===== First session ===== -->
+    <section class="sn-section sn-night">
+      <div class="sn-split">
+        <div class="sn-split__col" style="flex-basis: 54%">
+          <h4>Your first session</h4>
+          <h2>A stronger tomorrow</h2>
+          <p class="sn-text-medium">First intake session includes a free 15 minute assessment and a discussion of your goals.</p>
+          <p>Sessions start at €85. Book 5 sessions for €400, or 10 sessions for €850 and receive a free session on top.</p>
+          <div class="sn-buttons">
+            <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#">See all pricing</a></div>
+          </div>
+        </div>
+
+        <div class="sn-split__col" style="flex-basis: 46%">
+          <div class="sn-cover sn-cover--card" style="min-height: 640px">
+            <span class="sn-cover__shade" aria-hidden="true"></span>
+            <img class="sn-cover__image" src="assets/images/studio-sitting.jpg" alt="Andrea sitting beside the barrel in the studio" loading="lazy" style="object-position: 50% 60%">
+            <div class="sn-cover__inner">
+              <blockquote class="sn-quote"><p>“Strength grows quietly, one breath at a time.”</p></blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact call-to-action ===== -->
+    <section class="sn-section sn-night sn-section--center">
+      <h4>Ijsbaanpad 9 · 1076CV Amsterdam</h4>
+      <h2>Ready when you are</h2>
+      <p class="sn-text-medium">Send Andrea a message to plan your intake session.</p>
+      <div class="sn-buttons sn-buttons--center">
+        <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://wa.me/31643026975" target="_blank" rel="noopener">WhatsApp Andrea</a></div>
+        <div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="mailto:Abergh74@gmail.com">Send an email</a></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="sn-footer">
+    <div class="sn-footer__inner">
+      <div class="sn-footer__columns">
+        <div class="sn-footer__col sn-footer__col--brand">
+          <a class="sn-site-logo" href="#" aria-label="Studio Nova home">
+            <img src="assets/images/logo-mark-300.png" width="72" height="56" alt="Studio Nova logo" loading="lazy" decoding="async">
+          </a>
+          <p class="sn-text-medium sn-footer__name">Studio Nova</p>
+          <p>Pilates with Andrea<br>Library of movement</p>
+        </div>
+
+        <div class="sn-footer__col">
+          <h4>Visit</h4>
+          <p>Ijsbaanpad 9<br>1076CV Amsterdam</p>
+        </div>
+
+        <div class="sn-footer__col">
+          <h4>Contact</h4>
+          <p><a href="https://wa.me/31643026975" target="_blank" rel="noopener">+31 6 43 02 69 75</a><br><a href="mailto:Abergh74@gmail.com">Abergh74@gmail.com</a></p>
+        </div>
+
+        <div class="sn-footer__col">
+          <h4>Explore</h4>
+          <nav aria-label="Footer">
+            <ul class="sn-nav__list sn-nav__list--vertical">
+              <li><a href="#">Sample Page</a></li>
+              <li><a href="#" aria-current="page">Home</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Pricing</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <p class="sn-footer__legal">© Studio Nova · Pilates with Andrea</p>
+    </div>
+  </footer>
+
+  <script src="js/site/sky.js"></script>
+  <script src="js/site/nav.js"></script>
+  <script src="js/site/bridge.js"></script>
+</body>
+</html>

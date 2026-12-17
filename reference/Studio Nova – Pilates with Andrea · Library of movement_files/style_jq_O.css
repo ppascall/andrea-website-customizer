@@ -1,0 +1,669 @@
+/*
+Theme Name: Studio Nova
+Theme URI: https://studionova.example
+Author: Studio Nova
+Description: A calm, clean block theme for Studio Nova – Pilates with Andrea. The homepage opens with a photograph and scrolls from day to night. Everything is editable in the Site Editor (colours, fonts, header, footer, menu) and in the page editor (all page content).
+Version: 2.0.0
+Requires at least: 6.5
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: studio-nova
+Tags: block-theme, full-site-editing, one-column, custom-colors, custom-logo, editor-style, wide-blocks
+*/
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+:root {
+	--sn-fg: #02054f;
+	--sn-bg: #f6f1ea;
+	--sn-header-h: 4.75rem;
+	--sn-btn-bg: #02054f;
+	--sn-btn-fg: #f6f1ea;
+	--sn-btn-hover: #151170;
+}
+
+html[data-sky="night"] {
+	--sn-fg: #f6f1ea;
+}
+
+html {
+	background: var(--sn-bg);
+	overflow-x: clip;
+	scroll-behavior: smooth;
+}
+
+/* A very light warm tone that eases the brightness of the page background. */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background: linear-gradient(180deg, rgba(120, 95, 60, 0) 0%, rgba(120, 95, 60, 0.07) 100%);
+}
+
+body {
+	background: transparent;
+	overflow-x: clip;
+	transition: color 0.6s ease;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.sn-break {
+	overflow-wrap: break-word;
+	hyphens: manual;
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
+
+.sn-break {
+	overflow-wrap: anywhere;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+.wp-site-blocks {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+/* Small eyebrow headings (h4) */
+h4.wp-block-heading {
+	text-transform: uppercase;
+	opacity: 0.72;
+}
+
+.wp-block-heading.is-style-sn-plain {
+	text-decoration: none;
+}
+
+::selection {
+	background: #af8c0e;
+	color: #02054f;
+}
+
+:focus-visible {
+	outline: 2px solid #af8c0e;
+	outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Homepage sky: quiet day-to-night backdrop, driven by assets/js/sky.js
+   ========================================================================== */
+
+.sn-sky {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+	background: #151170;
+}
+
+.sn-sky__layer {
+	position: absolute;
+	inset: 0;
+	will-change: opacity;
+}
+
+.sn-sky__night {
+	background: linear-gradient(180deg, #151170 0%, #0b0b62 55%, #02054f 100%);
+}
+
+.sn-sky__day {
+	opacity: var(--sn-day, 1);
+	background: linear-gradient(180deg, #f6f1ea 0%, #f6f1ea 60%, #ece3d6 100%);
+}
+
+.sn-sky__stars {
+	position: absolute;
+	inset: 0;
+	opacity: var(--sn-stars, 0);
+}
+
+.sn-star {
+	position: absolute;
+	border-radius: 50%;
+	background: #f6f1ea;
+}
+
+.sn-sky__moon {
+	position: absolute;
+	top: 14vh;
+	right: 8vw;
+	width: clamp(90px, 16vmin, 190px);
+	aspect-ratio: 1;
+	opacity: var(--sn-moon, 0);
+	transform: translate3d(0, calc((1 - var(--sn-moon, 0)) * 12vh), 0);
+	will-change: transform, opacity;
+}
+
+.sn-sky__moon svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* The sun starts over the hero photograph and glides into the header logo. */
+.sn-sun {
+	position: fixed;
+	z-index: 60;
+	top: calc(var(--sn-header-h) + 8vh);
+	left: 9vw;
+	width: clamp(84px, 15vmin, 170px);
+	aspect-ratio: 1;
+	pointer-events: none;
+	will-change: transform, opacity;
+}
+
+.sn-sun svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+html:not(.sn-js) .sn-sun {
+	display: none;
+}
+
+/* The header logo waits for the sun (only while the script is running). */
+html.sn-sun-ready .sn-header .sn-site-logo img {
+	opacity: var(--sn-logo, 0);
+}
+
+@media (max-width: 781px) {
+	.sn-sun {
+		left: auto;
+		right: 9vw;
+		width: clamp(70px, 22vw, 110px);
+	}
+
+	.sn-sky__moon {
+		right: 6vw;
+		width: clamp(70px, 22vw, 110px);
+	}
+
+	/* Keep the head and raised arm in view on tall, narrow screens. */
+	.sn-hero-photo .wp-block-cover__image-background {
+		object-position: 20% 50% !important;
+	}
+}
+
+/* ==========================================================================
+   Header & footer
+   ========================================================================== */
+
+.sn-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+}
+
+/* The blurred backdrop lives on a pseudo-element: backdrop-filter on the header itself
+   would trap the fixed-position mobile menu overlay inside it. */
+.sn-header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: rgba(246, 241, 234, 0.78);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	transition: background-color 0.6s ease;
+}
+
+html[data-sky="night"] .sn-header::before {
+	background: rgba(2, 5, 79, 0.5);
+}
+
+.admin-bar .sn-header {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	.admin-bar .sn-header {
+		top: 46px;
+	}
+}
+
+.sn-header__inner {
+	max-width: 1440px;
+	margin-inline: auto;
+	padding-left: var(--wp--style--root--padding-left, 1.25rem);
+	padding-right: var(--wp--style--root--padding-right, 1.25rem);
+}
+
+.sn-brand .wp-block-site-title a {
+	text-decoration: none;
+}
+
+.sn-site-logo img {
+	transition: filter 0.6s ease;
+	filter: brightness(1) invert(0);
+}
+
+html[data-sky="night"] .sn-site-logo img {
+	filter: brightness(0) invert(1);
+}
+
+.wp-block-navigation a {
+	text-decoration: none;
+}
+
+.wp-block-navigation .wp-block-navigation-item__content {
+	padding-block: 0.35rem;
+	opacity: 0.78;
+	transition: opacity 0.25s ease;
+}
+
+.wp-block-navigation .wp-block-navigation-item__content:hover,
+.wp-block-navigation .current-menu-item > .wp-block-navigation-item__content,
+.wp-block-navigation .wp-block-navigation-item__content[aria-current="page"] {
+	opacity: 1;
+}
+
+@media (max-width: 600px) {
+	.sn-brand .wp-block-site-title {
+		font-size: 1.05rem;
+		letter-spacing: 0.24em;
+	}
+}
+
+.sn-footer {
+	color: var(--sn-fg);
+}
+
+.sn-footer__inner {
+	padding-left: var(--wp--style--root--padding-left, 1.25rem);
+	padding-right: var(--wp--style--root--padding-right, 1.25rem);
+}
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+
+.sn-section {
+	padding-left: var(--wp--style--root--padding-left, 1.25rem);
+	padding-right: var(--wp--style--root--padding-right, 1.25rem);
+	color: var(--sn-fg);
+}
+
+.sn-day {
+	--sn-fg: #02054f;
+}
+
+/* Night colours only apply once the homepage script is running. */
+html.sn-js .sn-night {
+	--sn-fg: #f6f1ea;
+	--sn-btn-bg: #f6f1ea;
+	--sn-btn-fg: #02054f;
+	--sn-btn-hover: #e8dfd8;
+}
+
+.sn-section > * + * {
+	margin-block-start: var(--wp--preset--spacing--50);
+}
+
+.sn-section--flush {
+	padding: 0 !important;
+}
+
+.sn-section--flush > * {
+	max-width: none !important;
+	margin-block-start: 0 !important;
+}
+
+.sn-section--hero {
+	padding-top: var(--wp--preset--spacing--50) !important;
+}
+
+.sn-hero {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: var(--wp--preset--spacing--40);
+	min-height: calc(100svh - var(--sn-header-h) - 5rem);
+}
+
+.sn-hero > * {
+	width: 100%;
+	margin-block: 0;
+}
+
+.sn-hero--short {
+	min-height: clamp(220px, 40svh, 460px);
+}
+
+/* Split columns (image + text) */
+.sn-split {
+	gap: var(--wp--preset--spacing--60);
+}
+
+.sn-split > .wp-block-column > * + * {
+	margin-block-start: var(--wp--preset--spacing--40);
+}
+
+.sn-split h2 {
+	margin-block: 0.35em 0.6em;
+}
+
+@media (max-width: 781px) {
+	.sn-split {
+		gap: var(--wp--preset--spacing--50);
+	}
+}
+
+/* Pillars: three columns that wrap nicely on tablets */
+.sn-cols-3 {
+	gap: var(--wp--preset--spacing--50);
+}
+
+@media (min-width: 782px) and (max-width: 1100px) {
+	.sn-cols-3 {
+		flex-wrap: wrap !important;
+	}
+
+	.sn-cols-3 > .wp-block-column {
+		flex-basis: calc(50% - var(--wp--preset--spacing--50)) !important;
+		flex-grow: 1;
+	}
+
+	.sn-pricing > .wp-block-column {
+		flex-basis: 100% !important;
+	}
+}
+
+.sn-pillar > * + * {
+	margin-block-start: 1rem;
+}
+
+.sn-step {
+	font-family: var(--wp--preset--font-family--jost);
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 300;
+	line-height: 1;
+	color: #af8c0e;
+}
+
+.sn-section > h2.wp-block-heading,
+.sn-section > h4.wp-block-heading {
+	margin-block-end: 0;
+}
+
+.sn-section > h2.wp-block-heading {
+	margin-block-start: 0.4em;
+}
+
+/* ==========================================================================
+   Photographs
+   ========================================================================== */
+
+/* Opening photograph of the homepage */
+.wp-block-cover.sn-hero-photo {
+	min-height: calc(100svh - var(--sn-header-h));
+	padding: 0 var(--wp--style--root--padding-left, 1.25rem) clamp(1.5rem, 5vw, 3.5rem);
+	align-items: flex-end;
+	justify-content: flex-start;
+}
+
+.sn-hero-photo .wp-block-cover__inner-container {
+	width: 100%;
+	max-width: 1440px;
+	margin-inline: auto;
+}
+
+.sn-hero-photo h1,
+.sn-hero-photo h4 {
+	margin: 0;
+	text-align: left;
+}
+
+.sn-hero-photo h4 {
+	opacity: 0.9;
+	margin-bottom: 0.75rem;
+}
+
+.sn-cover {
+	overflow: hidden;
+	padding: var(--wp--preset--spacing--40);
+}
+
+.sn-cover.is-style-sn-soft {
+	border-radius: 14px;
+}
+
+.sn-cover.sn-wide-image {
+	border-radius: 0;
+	min-height: 60vh;
+}
+
+.sn-quote {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	text-align: center;
+	font-weight: 300;
+}
+
+.sn-quote p {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.4;
+	text-wrap: balance;
+}
+
+.sn-wide-image .wp-block-cover__inner-container {
+	width: min(100%, 1080px);
+}
+
+/* ==========================================================================
+   Dusk (homepage sky transition)
+   ========================================================================== */
+
+.sn-dusk {
+	position: relative;
+	height: 170vh;
+	padding-inline: var(--wp--style--root--padding-left, 1.25rem);
+}
+
+.sn-dusk__inner {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 1.25rem;
+	text-align: center;
+	opacity: var(--sn-textfade, 1);
+	will-change: opacity;
+}
+
+.sn-dusk__inner > * {
+	margin-block: 0;
+}
+
+.sn-dusk__inner h2 {
+	font-size: clamp(2.25rem, 7vw, 6rem);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.wp-block-button .wp-block-button__link {
+	background: var(--sn-btn-bg);
+	color: var(--sn-btn-fg);
+	border: 1px solid var(--sn-btn-bg);
+	transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.wp-block-button .wp-block-button__link:hover {
+	background: var(--sn-btn-hover);
+	border-color: var(--sn-btn-hover);
+	color: var(--sn-btn-fg);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link {
+	background: transparent;
+	color: var(--sn-fg);
+	border-color: currentColor;
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link:hover {
+	background: var(--sn-btn-bg);
+	border-color: var(--sn-btn-bg);
+	color: var(--sn-btn-fg);
+}
+
+.wp-block-buttons {
+	gap: 1rem;
+}
+
+@media (max-width: 480px) {
+	.wp-block-buttons.is-content-justification-center {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.wp-block-buttons .wp-block-button {
+		width: 100%;
+	}
+
+	.wp-block-buttons .wp-block-button__link {
+		width: 100%;
+		text-align: center;
+	}
+}
+
+/* ==========================================================================
+   Pricing
+   ========================================================================== */
+
+.sn-pricing > .wp-block-column {
+	display: flex;
+}
+
+.is-style-sn-card {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	border-radius: 14px;
+	padding: clamp(1.5rem, 3vw, 2.75rem);
+	background: rgba(2, 5, 79, 0.04);
+}
+
+.is-style-sn-card > * {
+	margin-block: 0 !important;
+	max-width: none !important;
+}
+
+.is-style-sn-card.is-featured {
+	background: rgba(175, 140, 14, 0.14);
+}
+
+.is-style-sn-card .wp-block-buttons {
+	margin-top: auto !important;
+	padding-top: 1rem;
+}
+
+.sn-price {
+	font-family: var(--wp--preset--font-family--jost);
+	font-size: clamp(3.5rem, 7vw, 5.25rem);
+	font-weight: 300;
+	line-height: 1;
+	letter-spacing: -0.01em;
+}
+
+.sn-price__cur {
+	font-size: 0.38em;
+	vertical-align: 0.95em;
+	margin-right: 0.12em;
+}
+
+.sn-price-note,
+.sn-intake {
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 500;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.sn-intake {
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+/* ==========================================================================
+   Editor preview helpers
+   ========================================================================== */
+
+.editor-styles-wrapper {
+	background: #f6f1ea;
+}
+
+.editor-styles-wrapper .sn-night {
+	background: #151170;
+	--sn-fg: #f6f1ea;
+}
+
+.editor-styles-wrapper .sn-dusk {
+	height: auto;
+	min-height: 320px;
+	background: linear-gradient(180deg, #f6f1ea, #151170);
+}
+
+.editor-styles-wrapper .sn-dusk__inner {
+	position: static;
+	height: auto;
+	min-height: 320px;
+	opacity: 1;
+}
+
+.editor-styles-wrapper .sn-hero {
+	min-height: 0;
+}
+
+.editor-styles-wrapper .sn-hero-photo {
+	min-height: 60vh;
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+	}
+}

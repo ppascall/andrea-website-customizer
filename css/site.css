@@ -1,0 +1,805 @@
+/*
+  Studio Nova — website preview styles
+  Recreates the Studio Nova WordPress theme. Everything the playground can change
+  is a CSS variable declared in the "Design tokens" block below.
+*/
+
+/* ==========================================================================
+   1. Design tokens (the original styling — also what "Reset" restores)
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --sn-font-heading: 'Jost', 'Futura', 'Century Gothic', 'Trebuchet MS', sans-serif;
+  --sn-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --sn-font-button: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Type settings */
+  --sn-heading-scale: 1;
+  --sn-body-scale: 1;
+  --sn-button-scale: 1;
+  --sn-heading-weight: 400;
+  --sn-body-weight: 300;
+  --sn-button-weight: 500;
+  --sn-heading-line-height: 1.08;
+  --sn-body-line-height: 1.75;
+
+  /* Colours */
+  --sn-bg: #f6f1ea;
+  --sn-fg: #02054f;
+  --sn-btn-bg: #02054f;
+  --sn-btn-fg: #f6f1ea;
+  --sn-night: #02054f;
+  --sn-night-top: #151170;
+  --sn-accent: #af8c0e;
+
+  /* Fixed theme values */
+  --sn-on-photo: #f6f1ea;
+  --sn-header-h: 4.75rem;
+  --sn-pad-x: clamp(1.25rem, 4vw, 3rem);
+  --sn-max: 1440px;
+
+  --fs-small: 0.8125rem;
+  --fs-base: clamp(1rem, 1rem + ((1vw - 0.2rem) * 0.269), 1.1875rem);
+  --fs-medium: clamp(1.2rem, 1.2rem + ((1vw - 0.2rem) * 0.571), 1.6rem);
+  --fs-large: clamp(1.6rem, 1.6rem + ((1vw - 0.2rem) * 1.429), 2.6rem);
+  --fs-x-large: clamp(2.25rem, 2.25rem + ((1vw - 0.2rem) * 3.214), 4.5rem);
+  --fs-huge: clamp(3rem, 3rem + ((1vw - 0.2rem) * 7.857), 8.5rem);
+
+  --space-40: 1rem;
+  --space-50: 1.5rem;
+  --space-60: 2.25rem;
+}
+
+/* Values derived from the tokens above */
+:root {
+  --sn-cream: color-mix(in srgb, var(--sn-bg) 93%, #000);
+  --sn-day-end: color-mix(in srgb, var(--sn-bg) 91%, #785f3c);
+  --sn-night-mid: color-mix(in srgb, var(--sn-night-top) 50%, var(--sn-night));
+
+  /* The colours currently in use; the night rules below swap them. */
+  --sn-current-fg: var(--sn-fg);
+  --sn-current-btn-bg: var(--sn-btn-bg);
+  --sn-current-btn-fg: var(--sn-btn-fg);
+  --sn-current-btn-hover: color-mix(in srgb, var(--sn-btn-bg) 88%, var(--sn-btn-fg));
+}
+
+html[data-sky="night"] {
+  --sn-current-fg: var(--sn-bg);
+}
+
+/* Night sections: light text and inverted buttons. */
+html.sn-js .sn-night {
+  --sn-current-fg: var(--sn-bg);
+  --sn-current-btn-bg: var(--sn-bg);
+  --sn-current-btn-fg: var(--sn-night);
+  --sn-current-btn-hover: var(--sn-cream);
+}
+
+.sn-day {
+  --sn-current-fg: var(--sn-fg);
+}
+
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--sn-bg);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: transparent;
+  color: var(--sn-current-fg);
+  font-family: var(--sn-font-body);
+  font-size: calc(var(--fs-base) * var(--sn-body-scale));
+  font-weight: var(--sn-body-weight);
+  line-height: var(--sn-body-line-height);
+  transition: color 0.6s ease;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* A very light warm tone that eases the brightness of the page background. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(120, 95, 60, 0) 0%, rgba(120, 95, 60, 0.07) 100%);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: currentColor;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--sn-accent);
+}
+
+::selection {
+  background: var(--sn-accent);
+  color: var(--sn-night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sn-accent);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--sn-font-heading);
+  font-weight: var(--sn-heading-weight);
+  letter-spacing: 0.01em;
+  line-height: var(--sn-heading-line-height);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+h1 { font-size: calc(var(--fs-huge) * var(--sn-heading-scale)); }
+h2 { font-size: calc(var(--fs-x-large) * var(--sn-heading-scale)); }
+h3 { font-size: calc(var(--fs-large) * var(--sn-heading-scale)); }
+
+/* Small "eyebrow" labels use the body font. */
+h4 {
+  font-family: var(--sn-font-body);
+  font-size: calc(var(--fs-small) * var(--sn-body-scale));
+  font-weight: calc(var(--sn-body-weight) + 200);
+  letter-spacing: 0.24em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.sn-text-medium {
+  font-size: calc(var(--fs-medium) * var(--sn-body-scale));
+}
+
+.sn-skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.sn-skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  color: #000;
+}
+
+/* ==========================================================================
+   3. Sky (day → night backdrop), sun and moon
+   ========================================================================== */
+
+.sn-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--sn-night-top);
+}
+
+.sn-sky__layer {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
+.sn-sky__night {
+  background: linear-gradient(180deg, var(--sn-night-top) 0%, var(--sn-night-mid) 55%, var(--sn-night) 100%);
+}
+
+.sn-sky__day {
+  opacity: var(--sn-day, 1);
+  background: linear-gradient(180deg, var(--sn-bg) 0%, var(--sn-bg) 60%, var(--sn-day-end) 100%);
+}
+
+.sn-sky__stars {
+  position: absolute;
+  inset: 0;
+  opacity: var(--sn-stars, 0);
+}
+
+.sn-star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--sn-bg);
+}
+
+.sn-sky__moon {
+  position: absolute;
+  top: 14vh;
+  right: 8vw;
+  width: clamp(90px, 16vmin, 190px);
+  aspect-ratio: 1;
+  opacity: var(--sn-moon, 0);
+  transform: translate3d(0, calc((1 - var(--sn-moon, 0)) * 12vh), 0);
+  will-change: transform, opacity;
+}
+
+.sn-sky__moon svg,
+.sn-sun svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sn-moon-shape { fill: var(--sn-cream); }
+.sn-sun-glow { stop-color: var(--sn-accent); }
+.sn-sun-core { fill: var(--sn-accent); }
+
+/* The sun starts over the hero photograph and glides into the header logo. */
+.sn-sun {
+  position: fixed;
+  z-index: 60;
+  top: calc(var(--sn-header-h) + 8vh);
+  left: 9vw;
+  width: clamp(84px, 15vmin, 170px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* The header logo waits for the sun. */
+html.sn-sun-ready .sn-header .sn-site-logo img {
+  opacity: var(--sn-logo, 0);
+}
+
+/* ==========================================================================
+   4. Header & navigation
+   ========================================================================== */
+
+.sn-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+/* The blurred backdrop lives on a pseudo-element so the mobile menu overlay isn't trapped inside it. */
+.sn-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--sn-bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: background-color 0.6s ease;
+}
+
+html[data-sky="night"] .sn-header::before {
+  background: color-mix(in srgb, var(--sn-night) 50%, transparent);
+}
+
+.sn-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--sn-max);
+  margin-inline: auto;
+  padding: 0.9rem var(--sn-pad-x);
+}
+
+.sn-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.sn-site-logo {
+  display: inline-block;
+  line-height: 0;
+}
+
+.sn-site-logo img {
+  transition: filter 0.6s ease;
+}
+
+html[data-sky="night"] .sn-site-logo img {
+  filter: brightness(0) invert(1);
+}
+
+.sn-site-title {
+  font-family: var(--sn-font-heading);
+  font-size: clamp(0.875rem, 0.875rem + ((1vw - 0.2rem) * 0.536), 1.25rem);
+  font-weight: calc(var(--sn-heading-weight) - 100);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sn-nav__open,
+.sn-nav__close {
+  display: none;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sn-nav__open svg,
+.sn-nav__close svg {
+  fill: currentColor;
+}
+
+.sn-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5em 2em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sn-font-body);
+  font-size: calc(var(--fs-small) * var(--sn-body-scale));
+  font-weight: calc(var(--sn-body-weight) + 100);
+  letter-spacing: 0.2em;
+  line-height: 1.75;
+  text-transform: uppercase;
+}
+
+.sn-nav__list a {
+  display: block;
+  padding-block: 0.35rem;
+  opacity: 0.78;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.sn-nav__list a:hover,
+.sn-nav__list a[aria-current="page"] {
+  opacity: 1;
+}
+
+.sn-nav__list--vertical {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.sn-nav__list--vertical a {
+  padding-block: 0;
+}
+
+@media (max-width: 600px) {
+  .sn-site-title {
+    font-size: 1.05rem;
+    letter-spacing: 0.24em;
+  }
+
+  .sn-nav__open {
+    display: block;
+  }
+
+  .sn-nav__panel {
+    display: none;
+  }
+
+  .sn-nav__panel.is-open {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 1.25rem var(--sn-pad-x);
+    background: var(--sn-fg);
+    color: var(--sn-bg);
+  }
+
+  .sn-nav__panel.is-open .sn-nav__close {
+    display: block;
+  }
+
+  .sn-nav__panel.is-open .sn-nav__list {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    font-size: calc(var(--fs-small) * 1.25 * var(--sn-body-scale));
+  }
+}
+
+/* ==========================================================================
+   5. Sections & layout
+   ========================================================================== */
+
+.sn-section {
+  padding: var(--space-60) var(--sn-pad-x);
+  color: var(--sn-current-fg);
+}
+
+.sn-section > * {
+  max-width: var(--sn-max);
+  margin-inline: auto;
+}
+
+.sn-section > * + * {
+  margin-top: var(--space-50);
+}
+
+.sn-section > h4,
+.sn-section > h2 {
+  margin-bottom: 0;
+}
+
+.sn-section > h2 {
+  margin-top: 0.4em;
+}
+
+.sn-section--center {
+  text-align: center;
+}
+
+.sn-section--flush {
+  padding: 0;
+}
+
+.sn-section--flush > * {
+  max-width: none;
+  margin-top: 0;
+}
+
+/* Image + text columns */
+.sn-split {
+  display: flex;
+  align-items: center;
+  gap: var(--space-60);
+}
+
+.sn-split__col {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.sn-split__col > * + * {
+  margin-top: var(--space-40);
+}
+
+.sn-split h2 {
+  margin-block: 0.35em 0.6em;
+}
+
+@media (max-width: 781px) {
+  .sn-split {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-50);
+  }
+
+  .sn-split__col {
+    flex-basis: auto !important;
+  }
+}
+
+/* Three pillars */
+.sn-pillars {
+  display: flex;
+  gap: var(--space-50);
+}
+
+.sn-pillar {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sn-pillar > * + * {
+  margin-top: 1rem;
+}
+
+@media (min-width: 782px) and (max-width: 1100px) {
+  .sn-pillars {
+    flex-wrap: wrap;
+  }
+
+  .sn-pillar {
+    flex-basis: calc(50% - var(--space-50));
+  }
+}
+
+@media (max-width: 781px) {
+  .sn-pillars {
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   6. Photographs
+   ========================================================================== */
+
+.sn-cover {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 430px;
+  overflow: hidden;
+  padding: var(--space-40);
+  color: var(--sn-on-photo);
+}
+
+.sn-cover__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sn-cover__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(2, 5, 79, 0.06) 0%, rgba(2, 5, 79, 0.06) 55%, rgba(2, 5, 79, 0.4) 100%);
+}
+
+.sn-cover__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.sn-cover--card {
+  border-radius: 14px;
+}
+
+.sn-cover--wide {
+  min-height: 70vh;
+}
+
+.sn-cover--wide .sn-cover__inner {
+  width: min(100%, 1080px);
+}
+
+.sn-hero-photo {
+  align-items: flex-end;
+  justify-content: flex-start;
+  min-height: calc(100svh - var(--sn-header-h));
+  padding: 0 var(--sn-pad-x) clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.sn-hero-photo .sn-cover__inner {
+  max-width: var(--sn-max);
+  margin-inline: auto;
+}
+
+.sn-hero-photo h4 {
+  margin-bottom: 0.75rem;
+  opacity: 0.9;
+}
+
+.sn-hero-title {
+  font-size: calc(clamp(1.75rem, 4.2vw, 3.5rem) * var(--sn-heading-scale));
+}
+
+@media (max-width: 781px) {
+  /* Keep the head and raised arm in view on tall, narrow screens. */
+  .sn-hero-photo .sn-cover__image {
+    object-position: 20% 50% !important;
+  }
+
+  .sn-sun {
+    left: auto;
+    right: 9vw;
+    width: clamp(70px, 22vw, 110px);
+  }
+
+  .sn-sky__moon {
+    right: 6vw;
+    width: clamp(70px, 22vw, 110px);
+  }
+}
+
+.sn-quote {
+  margin: 0;
+  padding: 0;
+  font-weight: var(--sn-body-weight);
+  text-align: center;
+}
+
+.sn-quote p {
+  font-size: calc(var(--fs-medium) * var(--sn-body-scale));
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   7. Dusk (where the sky changes)
+   ========================================================================== */
+
+.sn-dusk {
+  position: relative;
+  height: 170vh;
+  padding-inline: var(--sn-pad-x);
+}
+
+.sn-dusk__inner {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  height: 100vh;
+  height: 100svh;
+  text-align: center;
+  opacity: var(--sn-textfade, 1);
+  will-change: opacity;
+}
+
+.sn-dusk__inner h2 {
+  font-size: calc(clamp(2.25rem, 7vw, 6rem) * var(--sn-heading-scale));
+}
+
+/* ==========================================================================
+   8. Buttons
+   ========================================================================== */
+
+.sn-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.sn-buttons--center {
+  justify-content: center;
+}
+
+.wp-block-button__link {
+  display: inline-block;
+  padding: 1em 2.2em;
+  border: 1px solid var(--sn-current-btn-bg);
+  border-radius: 999px;
+  background: var(--sn-current-btn-bg);
+  color: var(--sn-current-btn-fg);
+  font-family: var(--sn-font-button);
+  font-size: calc(var(--fs-small) * var(--sn-button-scale));
+  font-weight: var(--sn-button-weight);
+  letter-spacing: 0.18em;
+  line-height: var(--sn-body-line-height);
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.wp-block-button__link:hover {
+  border-color: var(--sn-current-btn-hover);
+  background: var(--sn-current-btn-hover);
+  color: var(--sn-current-btn-fg);
+}
+
+.is-style-outline .wp-block-button__link {
+  background: transparent;
+  color: var(--sn-current-fg);
+  border-color: currentColor;
+}
+
+.is-style-outline .wp-block-button__link:hover {
+  border-color: var(--sn-current-btn-bg);
+  background: var(--sn-current-btn-bg);
+  color: var(--sn-current-btn-fg);
+}
+
+@media (max-width: 480px) {
+  .sn-buttons--center {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sn-buttons .wp-block-button,
+  .sn-buttons .wp-block-button__link {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   9. Footer
+   ========================================================================== */
+
+.sn-footer {
+  color: var(--sn-current-fg);
+}
+
+.sn-footer__inner {
+  max-width: var(--sn-max);
+  margin-inline: auto;
+  padding: var(--space-60) var(--sn-pad-x) var(--space-40);
+}
+
+.sn-footer__columns {
+  display: flex;
+  gap: var(--space-40) var(--space-50);
+}
+
+.sn-footer__col {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sn-footer__col--brand {
+  flex-basis: 40%;
+  flex-grow: 0;
+}
+
+.sn-footer__col > * + * {
+  margin-top: var(--space-50);
+}
+
+.sn-footer__name {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.sn-footer__legal {
+  margin-top: var(--space-50);
+  font-size: calc(var(--fs-small) * var(--sn-body-scale));
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 781px) {
+  .sn-footer__columns {
+    flex-direction: column;
+  }
+
+  .sn-footer__col--brand {
+    flex-basis: auto;
+  }
+}
+
+/* ==========================================================================
+   10. Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
